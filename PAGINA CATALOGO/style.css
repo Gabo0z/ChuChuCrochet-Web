@@ -1,0 +1,593 @@
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background:#FAEADB;
+}
+
+html,
+body{
+    overflow-x: hidden;
+}
+
+:root {
+    --Naranja: #F27300;
+    --Morado: #A57AF3;
+    --Crema: #FAEADB;
+
+    --Alexandria: 'Alexandria', sans-serif;
+    --GrandHotel: 'Grand Hotel', cursive;
+    --Gidugu: 'Gidugu', sans-serif;
+}
+
+.mensaje-patrones{
+    width:20%;
+    margin:40px auto 20px;
+    background:#A57AF3;
+    border-radius:50px;
+    padding:15px;
+    text-align:left;
+}
+
+.mensaje-patrones p{
+    color:white;
+    font-family:'Alexandria', sans-serif;
+    font-weight:500;
+    margin:0;
+}
+
+.intro-patrones{
+    width:80%;
+    margin:0 auto 40px;
+    text-align:left;
+}
+
+.intro-patrones p{
+    color:black;
+    font-family:'Alexandria', sans-serif;
+    font-weight:300;
+    font-size:18px;
+}
+
+/*Encabezado*/
+
+.container{
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+header {
+    background-color: var(--Naranja);
+    text-align: center;
+    padding: 20px 0 0 0;
+}
+.logo img {
+    max-width: clamp(130px, 18vw, 205px);
+    display: block;
+    margin: 0 auto 10px;   
+}
+nav ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: clamp(20px, 3vw, 80px);
+
+    flex-wrap: wrap;
+
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    margin-top: 40px;
+}
+nav {
+    position: relative;
+}
+nav ul li a {
+    text-decoration: none;
+    color: var(--Crema);
+    font-family: var(--Gidugu);
+    font-weight: 500;
+    font-size: clamp(24px, 3vw, 40px);
+    position: relative;
+}
+nav ul li:not(.icon-item) a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 20px;
+    width: 0;
+    height: 3px;
+    background-color: var(--Crema);
+    transition: width 0.3s ease;
+}
+nav ul li:not(.icon-item) a:hover::after {
+    width: 100%;
+}
+.icon-item img {
+    width: 1.5em;
+    height: auto;
+    display: block;
+    transition: transform 0.3s ease;
+}
+.icon-item:hover img {
+    transform: scale(1.15);
+}
+.separador {
+    width: min(78%, 1100px);
+    height: 2px;
+    background-color: var(--Crema);
+    margin: 0 auto -40px auto;
+}
+
+/* HERO */
+
+.hero h1{
+    font-family: 'Grand Hotel', cursive;
+    font-weight: 400;
+}
+
+.hero{
+
+    height:600px;
+    background-image:url("IMG/CATALOGO/PORTADA\ DE\ CATALOGO.jpg");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.contenido-hero{
+    text-align:center;
+}
+
+.contenido-hero h1{
+    color:#faeadb;
+    font-size:50px;
+    margin-bottom:20px;
+}
+
+/* BUSCADOR */
+
+.buscador{
+    display:flex;
+    justify-content:center;
+    margin-left: 20px;
+    position: relative;
+    width:500px;
+}
+
+.resultados{
+    position:absolute;
+    top:110%;
+    left:0;
+    width:100%;
+    background:#FFFFFF;
+    border-radius:22px;
+    box-shadow:0 15px 40px rgba(0,0,0,.12);
+    overflow:hidden;
+    display:none;
+    max-height:380px;
+    overflow-y:auto;
+    z-index:9999;
+}
+
+.resultado{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    padding:15px 22px;
+    cursor:pointer;
+    font-family:var(--Alexandria);
+    font-size:15px;
+    font-weight:300;
+    color:#4b4b4b;
+    transition:.25s;
+}
+
+.resultado:hover{
+    background:#FAEADB;
+    color:var(--Naranja);
+    padding-left:30px;
+
+}
+.buscador input{
+    width:350px;
+    background-color: #FAEADB;
+    padding-left: 20px;
+    height:45px;
+    border:none;
+    border-radius:30px 0 0 30px;
+}
+
+.buscador button{
+    width:60px;
+    border:none;
+    background:#FAEADB;
+    border-radius:0 30px 30px 0;
+    cursor:pointer;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.buscador button img{
+    width:22px;
+    height:22px;
+    object-fit:contain;
+}
+
+.mini-producto{
+    width:55px;
+    height:55px;
+    object-fit:cover;
+    border-radius:12px;
+    flex-shrink:0;
+
+}
+
+.info-busqueda{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+
+}
+
+.nombre-producto{
+    font-family:var(--Alexandria);
+    font-size:15px;
+    font-weight:500;
+    color:#444;
+
+}
+
+/* CATEGORÍAS */
+
+@font-face {
+    font-family: 'Alexandria-Regular';
+    src: url('FUENTES/Alexandria-Regular.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Alexandria-Light';
+    src: url('FUENTES/Alexandria-Light.woff2') format('woff2');
+}
+
+.flip-card:hover {
+    transform: none;
+}
+
+.categorias {
+    margin-top: -75px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 50px 20px;
+}
+
+.flip-card {
+    width: 260px;
+    height: 280px;
+    perspective: 1000px;
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.8s;
+}
+
+.flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 15px;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.flip-card-front {
+    position: relative;
+    overflow: hidden;
+}
+
+.flip-card-front img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.flip-card-front h3 {
+    font-family: 'Alexandria', sans-serif;
+    font-weight: 400; /* Regular */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    width: 100%;
+    color: #FAEADB;
+    text-align: center;
+    font-size: 2rem;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.flip-card-back {
+    background: #F27300;
+    color: #FAEADB;
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    text-align: center;
+}
+
+.flip-card-back h3 {
+    margin-bottom: 10px;
+}
+
+.flip-card-back h3 {
+    font-family: 'Alexandria-Regular', sans-serif;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+.flip-card-back p {
+    font-family: 'Alexandria-Light', sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* CATÁLOGO */
+
+.titulo-hover{
+    font-family:'Alexandria', sans-serif;
+    font-weight:500; /* Medium */
+    font-size:20px;
+    margin-bottom:15px;
+}
+
+.catalogo{
+    width:75%;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit, 320px);
+    justify-content:center;
+    gap:40px;
+}
+
+.card{
+    background:white;
+    border-radius:8px;
+    overflow:hidden;
+    background:white;
+    border-radius:8px;
+    overflow:hidden;
+    transition:transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow:0 4px 10px rgba(0,0,0,0.08);
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.card h3{
+    font-family: 'Alexandria', sans-serif;
+    font-weight: 500; /* Medium */
+}
+
+.card p{
+    font-family: 'Alexandria', sans-serif;
+    font-weight: 100; /* ExtraLight */
+}
+
+.rating{
+    text-align:right;
+    padding:5px 10px;
+    color:#F27300;
+}
+
+.producto-img{
+    width:100%;
+    height:350px;
+    object-fit:cover;
+}
+
+.info{
+    padding:15px;
+}
+
+.info h3{
+    margin-bottom:10px;
+}
+
+.info button{
+    width:100%;
+    margin-top:15px;
+    background:#F27300;
+    color:#FAEADB;
+    border:none;
+    padding:10px;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+.imagen-container{
+    position:relative;
+    overflow:hidden;
+}
+
+.producto-img{
+    width:100%;
+    aspect-ratio:1/1;
+    object-fit:cover;
+    display:block;
+    transition:0.4s ease;
+}
+
+.descripcion-hover{
+    font-family:'Alexandria', sans-serif;
+    font-weight:100; /* ExtraLight */
+    font-size:16.5px;
+    line-height:1.5;
+    margin-bottom:8px;
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.7);
+    color:#ffffff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:20px;
+    box-sizing:border-box;
+    opacity:0;
+    transition:0.4s ease;
+}
+
+.descripcion-hover p{
+    font-family:'Alexandria', sans-serif;
+    font-weight:100; /* ExtraLight */
+    font-size:14px;
+    line-height:1.5;
+    margin-bottom:8px;
+}
+
+.imagen-container:hover .descripcion-hover{
+    opacity:1;
+}
+
+.imagen-container:hover .producto-img{
+    transform:scale(1.05);
+}
+
+/* PAGINACIÓN */
+
+.paginacion{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin:50px 0;
+}
+
+.paginacion div{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    border:2px solid #F27300;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.paginacion a{
+    width:45px;
+    height:45px;
+    border:2px solid #F27300;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-decoration:none;
+    color:#ff8a00;
+    transition:0.3s;
+}
+
+.paginacion a:hover{
+    background:#F27300;
+    color:#ffffff;
+    transform:scale(1.1);
+}
+
+.paginacion .activo{
+    background:#F27300;
+    color:#FAEADB;
+}
+
+.activo{
+    background:#F27300;
+    color:#FAEADB;
+}
+
+/* Pie de Pagina */
+
+footer{
+    background:#F27300;
+    padding:30px 60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.footer-logo{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.footer-logo p,
+.footer-centro p{
+    font-family: 'Alexandria', sans-serif;
+    font-weight: 300; /* Light */
+}
+
+.footer-logo img{
+    width:80px;
+}
+
+.footer-logo p{
+    margin-top:8px;
+    color:#FAEADB;
+    font-size:12px;
+    font-weight:300;
+    text-align:center;
+}
+
+.footer-centro{
+    text-align:center;
+    color:#FAEADB;
+}
+
+.footer-centro p{
+    font-size:14px;
+    margin-bottom:8px;
+}
+
+.footer-centro span{
+    font-size:18px;
+}
+
+.footer-redes{
+    display:flex;
+    gap:15px;
+}
+
+.footer-redes img{
+    width:22px;
+    height:22px;
+}
